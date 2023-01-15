@@ -1,4 +1,4 @@
-# PaintingCanvas
+# Home
 
 Welcome to the PaintingCanvas wiki!
 
