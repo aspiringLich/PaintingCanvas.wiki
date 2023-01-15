@@ -1,6 +1,4 @@
-# Program Structure
-
-Every single program using this library extends [App](https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.html). Most of the methods defined in there you don't need to worry about except `render()` and `setup()`. 
+\Every single program using this library extends [App](https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.html). Most of the methods defined in there you don't need to worry about except `render()` and `setup()`. 
 
 `render()` runs once every frame and is optional. It's a little more tricky to do anything cool, so it is optional to define and only necessary if you want per-frame control over what gets shown on the screen.
 
