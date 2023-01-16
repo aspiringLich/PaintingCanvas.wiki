@@ -33,22 +33,22 @@ And here are the different animations you can use:
 Now that probably wasn't very easy to understand, but hopefully this explanation
 will help:
 
-<div style="display:flex;flex-direction:column">
-<div><div style="float:left;width:calc(50% - 2.5px)">
-
+<table>
+<tr>
+<td>
+    
 ```java
 Circle circle = new Circle(0, 0, 40);
 ```
 
 Imagine a timeline: +1 is 1 second into the future, 
 +2 is 2 seconds into the future etc.
-
-</div><div style="float:right;width:calc(50% - 7.5px)">
-
-![Example 1](https://user-images.githubusercontent.com/48413902/212576270-d9d34560-ff21-4154-96ba-732bbbae5e1b.png)
-
-</div></div> 
-<div><div style="float:left;width:calc(50% - 7.5px)">
+    
+</td>
+<td width=50%><img src="https://user-images.githubusercontent.com/48413902/212576270-d9d34560-ff21-4154-96ba-732bbbae5e1b.png"/></td>
+</tr>
+<tr>
+<td>
 
 ```java
 Circle circle = new Circle(0, 0, 40);
@@ -64,12 +64,10 @@ and prev points to the start of the last animation.
 [`add()`][add()] adds the animation after the `NEXT` marker
 (previously on `NOW`), and then the markers adjust for the next animation.
 
-</div><div style="float:right;width:calc(50% - 7.5px)">
-
-![Example 2](https://user-images.githubusercontent.com/48413902/212576649-5ea4b5cd-a016-4628-8ee9-cae12c510c9b.png)
-
-</div></div>
-<div><div style="float:left;width:calc(50% - 7.5px)">
+</td> <td width=50%><img src=https://user-images.githubusercontent.com/48413902/212576649-5ea4b5cd-a016-4628-8ee9-cae12c510c9b.png>
+</tr>
+<tr>
+<td>
 
 ```java
 Circle circle = new Circle(0, 0, 40);
@@ -84,13 +82,10 @@ into infinity and have all the animations play one after another,
 but just this does not allow you to run two animations in parallel.
 For that you need [`with()`][with()].
 
-
-</div><div style="float:right;width:calc(50% - 7.5px)">
-
-![Screenshot_20230115_201823](https://user-images.githubusercontent.com/48413902/212579366-703b879a-03a7-4f08-b7f5-b339e8fc1911.png)
-
-</div></div>
-<div><div style="float:left;width:calc(50% - 7.5px)">
+</td> <td><img src=https://user-images.githubusercontent.com/48413902/212579366-703b879a-03a7-4f08-b7f5-b339e8fc1911.png></td>
+</tr>
+<tr>
+<td>
 
 ```java
 Circle circle = new Circle(0, 0, 40);
@@ -106,28 +101,16 @@ both animations play at the same time.
 Also note that the `NEXT` marker moved 
 to accomodate the duration of [`with()`][with()].
 
-</div><div style="float:right;width:calc(50% - 7.5px)">
+</td> <td><img src=https://user-images.githubusercontent.com/48413902/212578832-43581faa-2522-4433-b8a3-5f0fdbfd993e.png></td>
+</tr>
+<tr>
+<td>
 
-![Example 4](https://user-images.githubusercontent.com/48413902/212578832-43581faa-2522-4433-b8a3-5f0fdbfd993e.png)
+i'll do the rest later
 
-</div></div>
-<div><div style="float:left;width:calc(50% - 7.5px)">
-
-ill do the rest later.
-
-</div><div style="float:right;width:calc(50% - 7.5px)">
-
-![Example 6]()
-
-</div></div>
-<div><div style="float:left;width:calc(50% - 7.5px)">
-
-</div><div style="float:right;width:calc(50% - 7.5px)">
-
-![Example 7]()
-
-</div></div>
-</div>
+</td> <td><img src=></td>
+</tr>
+</table>
 
 <!-- LINKS -->
 
