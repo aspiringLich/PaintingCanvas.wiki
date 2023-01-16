@@ -6,6 +6,7 @@ In this page we will go over these common methods, and how to use them.
 
 Before we can modify the shapes, we first need to add them to the canvas.
 This is done automatically when you create a new shape with its [constructor][constructor].
+Lets see how to use all of the built-in shapes:
 
 > ![badge-info][badge-info]<br>
 > The following code in in the [setup][setup] function
@@ -43,7 +44,7 @@ Through the use of the [SimpleElement][element] class, we can use the following 
 | Method                                                                                                                                             | Description                                                         |
 | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
 | [animate()](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#animate()>)                               | Used for adding [animations][animations] to the element             |
-| [getColor()](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#getColor()>)                             | Get the current color of an element as a [java.awt.Color][color]             |
+| [getColor()](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#getColor()>)                             | Get the current color of an element as a [java.awt.Color][color]    |
 | [setColor(int, int, int)](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#setColor(int,int,int)>)     | Set the color of the element with [RGB][rgb].                       |
 | [setColor(int)](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#setColor(int)>)                       | Set the color of the element with a [8-bit RGB hex literal][hex].   |
 | [setColor(java.awt.Color)](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#setColor(java.awt.Color)>) | Set the color of the element with the [java.awt.Color][color] class |
