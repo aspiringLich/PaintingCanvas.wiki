@@ -38,7 +38,7 @@ will help:
 <td>
     
 ```java
-Circle circle = new Circle(0, 0, 40);
+Square square = new Square(0, 0, 40);
 ```
 
 Imagine a timeline: +1 is 1 second into the future, 
@@ -51,9 +51,9 @@ Imagine a timeline: +1 is 1 second into the future,
 <td>
 
 ```java
-Circle circle = new Circle(0, 0, 40);
+Square square = new Square(0, 0, 40);
 
-circle.animate()
+square.animate()
     .add(moveTo(100, 0), 4);
 ```
 
@@ -70,9 +70,9 @@ and prev points to the start of the last animation.
 <td>
 
 ```java
-Circle circle = new Circle(0, 0, 40);
+Square square = new Square(0, 0, 40);
 
-circle.animate()
+square.animate()
     .add(moveTo(100, 0), 4)
     .add(colorTo(Color.RED), 4);
 ```
@@ -88,9 +88,9 @@ For that you need [`with()`][with()].
 <td>
 
 ```java
-Circle circle = new Circle(0, 0, 40);
+Square square = new Square(0, 0, 40);
 
-circle.animate()
+square.animate()
     .add(moveTo(100, 0), 4)
     .with(colorTo(Color.RED), 5);
 ```
