@@ -40,21 +40,21 @@ Triangle triangle = new Triangle(100, 100, 20, 30);
 Once we have added the shapes to the canvas, we can modify them.
 Through the use of the [SimpleElement][element] class, we can use the following methods:
 
-| Method                                                                                                                                             | Description                                                      |
-| -------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| [animate()](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#animate()>)                               | Used for adding [animations][animations] to the element          |
-| [getColor()](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#getColor()>)                             | Get the current color of an element as a [Color][color]          |
-| [setColor(int, int, int)](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#setColor(int,int,int)>)     | Set the color of the element with [RGB][rgb].                    |
-| [setColor(int)](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#setColor(int)>)                       | Set the color of the object with a [8-bit RGB hex literal][hex]. |
-| [setColor(java.awt.Color)](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#setColor(java.awt.Color)>) |                                                                  |
-| [rotateTo](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#rotateTo(double)>)                         | Set an element's rotation to `rotation°`.                        |
-| [rotate](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#rotate(double)>)                             | Rotate this element by `rotation°`.                              |
-| [show](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#show()>)                                       | Show the element.                                                |
-| [hide](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#hide()>)                                       | Hide the element.                                                |
-| [getX](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#getX()>)                                       | Get the X-position of the element.                               |
-| [gexY](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#getY()>)                                       | Get the Y-position of the element.                               |
-| [setX](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#setX(int)>)                                    | Set the X-position of the element.                               |
-| [setY](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#setY(int)>)                                    | Set the Y-position of the element.                               |
+| Method                                                                                                                                             | Description                                                         |
+| -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| [animate()](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#animate()>)                               | Used for adding [animations][animations] to the element             |
+| [getColor()](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#getColor()>)                             | Get the current color of an element as a [java.awt.Color][color]             |
+| [setColor(int, int, int)](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#setColor(int,int,int)>)     | Set the color of the element with [RGB][rgb].                       |
+| [setColor(int)](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#setColor(int)>)                       | Set the color of the element with a [8-bit RGB hex literal][hex].   |
+| [setColor(java.awt.Color)](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#setColor(java.awt.Color)>) | Set the color of the element with the [java.awt.Color][color] class |
+| [rotateTo](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#rotateTo(double)>)                         | Set an element's rotation to rotation°.                             |
+| [rotate](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#rotate(double)>)                             | Rotate this element by rotation°.                                   |
+| [show](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#show()>)                                       | Show the element.                                                   |
+| [hide](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#hide()>)                                       | Hide the element.                                                   |
+| [getX](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#getX()>)                                       | Get the X-position of the element.                                  |
+| [gexY](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#getY()>)                                       | Get the Y-position of the element.                                  |
+| [setX](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#setX(int)>)                                    | Set the X-position of the element.                                  |
+| [setY](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#setY(int)>)                                    | Set the Y-position of the element.                                  |
 
 Now let's look at some examples of how to use these methods:
 
