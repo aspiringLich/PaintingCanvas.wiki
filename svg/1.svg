@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg viewBox="0 0 56 18" xmlns="http://www.w3.org/2000/svg" xmlns:bx="https://boxy-svg.com">
+  <rect style="stroke-width: 0px; stroke: rgb(0, 0, 0); fill: rgb(255, 255, 255);" width="55.999" height="18.014"/>
+  <g style="" transform="matrix(1, 0, 0, 1, -6.512121, -16.76088)">
+    <title>Timeline</title>
+    <line style="fill: rgb(216, 216, 216); stroke: rgb(0, 0, 0); stroke-linecap: round; stroke-width: 0.2px;" x1="10" y1="30" x2="60" y2="30"/>
+    <text style="fill: rgb(51, 51, 51); font-family: Arial, sans-serif; font-size: 1.3px; stroke-width: 0.2px; white-space: pre;" transform="matrix(1, 0, 0, 1, -1.389879, 0.142354)" bx:origin="0 0.5"><tspan x="9.902" y="31.575">Now         +1         +2          +3          +4        +5          +6          +7          +8          +9        +10</tspan><tspan x="9.902000427246094" dy="1em">​</tspan></text>
+    <line style="fill: rgb(216, 216, 216); stroke: rgb(0, 0, 0); stroke-linecap: round; stroke-width: 0.2px;" x1="10" y1="29.5" x2="10" y2="30.5"/>
+    <line style="fill: rgb(216, 216, 216); stroke: rgb(0, 0, 0); stroke-linecap: round; stroke-width: 0.2px;" x1="15" y1="29.5" x2="15" y2="30.5"/>
+    <line style="fill: rgb(216, 216, 216); stroke: rgb(0, 0, 0); stroke-linecap: round; stroke-width: 0.2px;" x1="20" y1="29.5" x2="20" y2="30.5"/>
+    <line style="fill: rgb(216, 216, 216); stroke: rgb(0, 0, 0); stroke-linecap: round; stroke-width: 0.2px;" x1="25" y1="29.494" x2="25" y2="30.494"/>
+    <line style="fill: rgb(216, 216, 216); stroke: rgb(0, 0, 0); stroke-linecap: round; stroke-width: 0.2px;" x1="30" y1="29.494" x2="30" y2="30.494"/>
+    <line style="fill: rgb(216, 216, 216); stroke: rgb(0, 0, 0); stroke-linecap: round; stroke-width: 0.2px;" x1="30.005" y1="29.504" x2="30.005" y2="30.504"/>
+    <line style="fill: rgb(216, 216, 216); stroke: rgb(0, 0, 0); stroke-linecap: round; stroke-width: 0.2px;" x1="35.005" y1="29.504" x2="35.005" y2="30.504"/>
+    <line style="fill: rgb(216, 216, 216); stroke: rgb(0, 0, 0); stroke-linecap: round; stroke-width: 0.2px;" x1="40.005" y1="29.504" x2="40.005" y2="30.504"/>
+    <line style="fill: rgb(216, 216, 216); stroke-linecap: round; stroke-width: 0.2px; stroke: rgb(0, 0, 0);" x1="40.005" y1="29.504" x2="40.005" y2="30.504"/>
+    <line style="fill: rgb(216, 216, 216); stroke-linecap: round; stroke-width: 0.2px; stroke: rgb(0, 0, 0);" x1="45.005" y1="29.504" x2="45.005" y2="30.504"/>
+    <line style="fill: rgb(216, 216, 216); stroke-linecap: round; stroke-width: 0.2px; stroke: rgb(0, 0, 0);" x1="50.005" y1="29.504" x2="50.005" y2="30.504"/>
+    <line style="fill: rgb(216, 216, 216); stroke-linecap: round; stroke-width: 0.2px; stroke: rgb(0, 0, 0);" x1="55.005" y1="29.498" x2="55.005" y2="30.498"/>
+    <line style="fill: rgb(216, 216, 216); stroke-linecap: round; stroke-width: 0.2px; stroke: rgb(0, 0, 0);" x1="60.005" y1="29.498" x2="60.005" y2="30.498"/>
+    <line style="fill: rgb(216, 216, 216); stroke-linecap: round; stroke-width: 0.2px; stroke: rgb(0, 0, 0);" x1="60.01" y1="29.508" x2="60.01" y2="30.508"/>
+  </g>
+</svg>

@@ -4,38 +4,85 @@
 Now that you've got some graphics on the screen, you might want to make it a bit more dynamic. Lucky for you, 
 there's a built in animation system that's simple™, easy™, and capable™.
 
-To start assigning animations to an object, you first need to call [.animate()][animate()] on it.
+To start assigning animations to a shape, you first need to call [.animate()][animate()] on it.
 
 ```java
-Circle circle = new Circle(100, 100, 40).colorTo(Color.RED);
-circle.animate().moveTo(100, 200);
+Circle circle = new Circle(100, 100, 40); // create a new circle
+circle.colorTo(Color.RED);                // make it red
+circle.animate()                          // animate said circle
+      .add(moveTo(100, 200), 3);          // add the following animation: move to 100, 200, 
+                                          //     over the next 3 seconds.
 ```
 
-Here's a quick overview of the relevant methods:
+Notice the [`add()`][add()] method being called. There are multiple methods available that you can use 
+to schedule animations. 
 
-| Method                     | Description                                                                                                   |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| [`add()`][add()]           | Schedules the animation after previous animations have wrapped up                                             |
-| [`with()`][with()]         | Schedules the nexy animation with the previous animation                                                      |
-| [`wait()`][wait()]         | Schedules the next animations some amount of time after it normally would                                     |
-| [`schedule()`][schedule()] | Schedules the animation at some point in the future, [`with()`][with()]  and [`add()`][add()]  are unaffected |
+| Method                     | Parameters                    | Description                                                                                                   |
+| -------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| [`add()`][add()]           | `(Animation, float duration)` | Schedules `Animation` for `duration` seconds after previous animations have wrapped up                        |
+| [`with()`][with()]         | `(Animation, float duration)` | Schedules the next animation alongside the previous animation                                                 |
+| [`schedule()`][schedule()] | ``                            | Schedules the animation at some point in the future, [`with()`][with()]  and [`add()`][add()]  are unaffected |
+| [`wait()`][wait()]         | `(float delay)`               | Schedules the next animations `delay` seconds after it normally would                                         |
 
-And here are the different animations you can use:
+> ![badge-info][badge-info]<br>
+> Remember, even though `duration` is a float, integers 
+> will auto-convert into floats so you can use them instead. So
+> `.wait(3)` and `.wait(3.23)` are both valid.
 
-# ** !! TODO !! **
+> ![badge-info][badge-info]<br>
+> add, with, schedule, and wait all take an optional extra parameter,
+> which sets the time unit. By default it's seconds, but it can
+> also be set to `TimeUnit.Frames`
 
-| Method | Description |
-| ------ | ----------- |
-|        |             |
+```java
+Circle circle = new Circle(100, 100, 40);
+Square square = new Square(0, 0, 50);
+
+circle.animate()
+      .add(colorTo(Color.RED), 3, TimeUnit.Seconds);
+
+square.animate()
+      // by default, we run at 30 fps
+      .with(moveTo(100, 100), 90, TimeUnit.Frames)
+       
+```
+
+You may notice another method being called to define the animation. These are defined in 
+the [App][App] class, and simply return the animation to use. The only reason we did this
+is to make the syntax shorter, as you don't have to construct a new object every time you 
+want an animation.
+
+| Method                                                 | Description                                                                                                                                |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`colorTo(int r, int g, int b)`][colorTo(int,int,int)] | Returns an animation that fades from an element's current color, to the defined one using [RGB][rgb] to define the color                   |
+| [`colorTo(int hex)`][colorTo(int)]                     | Returns an animation that fades from an element's current color, to the defined one using [8-bit RGB hex literal][hex] to define the color |
+| [`colorTo(Color color)`][colorTo(Color)]               | Returns an animation that fades from an element's current color, to the defined one using a [Color][color] to define the color.            |
+
+These can be used in conjunction with the above methods to add animations to shapes. 
+
+> ![badge-warning][badge-warning]<br>
+> Please remember that these methods *schedule* animations, and
+> don't actually wait for the animation to finish. If you want to run some code
+> after all your scheduled animations finish, remember to use [`.wait()`][_wait()]
+>
+> ```java
+> // NOTE: THIS IS NOT IMPLEMENTED YET
+> Circle circle = new Circle(100, 100, 40);
+> circle.animate(move(0, 100), 3);
+> System.out.println("I will run before the animation finishes");
+> 
+> circle.animate(move(100, 0), 3)
+>       .wait();
+> System.out.println("I will run after the animation finishes");
+> ```
+
 
 ## Graphical Explanation
 
 Now that probably wasn't very easy to understand, but hopefully this explanation
 will help:
 
-<table>
-<tr>
-<td>
+<table><tr><td>
     
 ```java
 Square square = new Square(0, 0, 40);
@@ -44,11 +91,7 @@ Square square = new Square(0, 0, 40);
 Imagine a timeline: +1 is 1 second into the future, 
 +2 is 2 seconds into the future etc.
     
-</td>
-<td width=50%><img src="https://user-images.githubusercontent.com/48413902/212576270-d9d34560-ff21-4154-96ba-732bbbae5e1b.png"/></td>
-</tr>
-<tr>
-<td>
+</td><td width=50%><img src="svg/1.svg"/></td></tr><tr><td>
 
 ```java
 Square square = new Square(0, 0, 40);
@@ -57,17 +100,14 @@ square.animate()
     .add(moveTo(100, 0), 4);
 ```
 
-Notice the two markers, `NEXT` and `PREV`. 
+Notice the green and blue markers, `PREV` and `NEXT`. 
 `NEXT` points to the end of the last animation,
-and prev points to the start of the last animation.
+and `PREV` points to the start of the last animation.
 
 [`add()`][add()] adds the animation after the `NEXT` marker
-(previously on `NOW`), and then the markers adjust for the next animation.
+(previously on `Now`), and then the markers adjust for the next animation.
 
-</td> <td width=50%><img src=https://user-images.githubusercontent.com/48413902/212576649-5ea4b5cd-a016-4628-8ee9-cae12c510c9b.png>
-</tr>
-<tr>
-<td>
+</td><td width=50%><img src=svg/2.svg></tr><tr><td>
 
 ```java
 Square square = new Square(0, 0, 40);
@@ -82,10 +122,7 @@ into infinity and have all the animations play one after another,
 but just this does not allow you to run two animations in parallel.
 For that you need [`with()`][with()].
 
-</td> <td><img src=https://user-images.githubusercontent.com/48413902/212579366-703b879a-03a7-4f08-b7f5-b339e8fc1911.png></td>
-</tr>
-<tr>
-<td>
+</td><td><img src=svg/3.svg></td></tr><tr><td>
 
 ```java
 Square square = new Square(0, 0, 40);
@@ -101,21 +138,72 @@ both animations play at the same time.
 Also note that the `NEXT` marker moved 
 to accomodate the duration of [`with()`][with()].
 
-</td> <td><img src=https://user-images.githubusercontent.com/48413902/212578832-43581faa-2522-4433-b8a3-5f0fdbfd993e.png></td>
-</tr>
-<tr>
-<td>
+</td><td><img src=svg/4.svg></td></tr><tr><td>
 
-i'll do the rest later
+```java
+Square square = new Square(0, 0, 40);
 
-</td> <td><img src=></td>
-</tr>
+square.animate()
+    .add(moveTo(100, 0), 4)
+    .with(colorTo(Color.RED), 5)
+    .wait(1);
+```
+
+Now here, the [`wait()`][wait()] method is at play.
+As you can see, [`wait()`][wait()] simply pushes back the next animation(s)
+`duration` seconds. 
+
+</td><td><img src=svg/5.svg></td></tr><tr><td>
+
+```java
+Square square = new Square(0, 0, 40);
+
+square.animate()
+    .add(moveTo(100, 0), 4)
+    .with(colorTo(Color.RED), 5)
+    .wait(1);
+```
+
+</td><td><img src=svg/6.svg></td></tr><tr><td>
+
+```java
+Square square = new Square(0, 0, 40);
+
+square.animate()
+    .add(moveTo(100, 0), 4)
+    .with(colorTo(Color.RED), 5)
+    .wait(1);
+```
+
+</td><td><img src=svg/7.svg></td></tr><tr><td>
+
+```java
+Square square = new Square(0, 0, 40);
+
+square.animate()
+    .add(moveTo(100, 0), 4)
+    .with(colorTo(Color.RED), 5)
+    .wait(1);
+```
+
+</td><td><img src=svg/8.svg></td></tr>
 </table>
 
 <!-- LINKS -->
 
-[animate()]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#animate()
-[add()]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.AnimationBuilder.html#add(paintingcanvas.painter.animation.Animation,float,paintingcanvas.painter.misc.TimeUnit)
-[schedule()]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.AnimationBuilder.html#schedule(float,paintingcanvas.painter.Event.EventRunner,paintingcanvas.painter.misc.TimeUnit,boolean)
-[wait()]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.AnimationBuilder.html#wait(float,paintingcanvas.painter.misc.TimeUnit)
-[with()]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.AnimationBuilder.html#with(paintingcanvas.painter.animation.Animation,float,paintingcanvas.painter.misc.TimeUnit)
+[App]:                  https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.html
+[badge-warning]:        https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/warning.svg "Warning"
+[badge-info]:           https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/info.svg "Info"
+[animate()]:            https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#animate()
+[add()]:                https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.AnimationBuilder.html#add(paintingcanvas.painter.animation.Animation,float,paintingcanvas.painter.misc.TimeUnit)
+[schedule()]:           https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.AnimationBuilder.html#schedule(float,paintingcanvas.painter.Event.EventRunner,paintingcanvas.painter.misc.TimeUnit,boolean)
+[wait()]:               https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.AnimationBuilder.html#wait(float,paintingcanvas.painter.misc.TimeUnit)
+[_wait()]:               https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.AnimationBuilder.html#wait()
+[with()]:               https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.AnimationBuilder.html#with(paintingcanvas.painter.animation.Animation,float,paintingcanvas.painter.misc.TimeUnit)
+[colorTo(int,int,int)]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.html#colorTo(int,int,int)
+[colorTo(Color)]:       https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.html#colorTo(java.awt.Color)
+[colorTo(int)]:         https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.html#colorTo(int)
+
+[color]: https://docs.oracle.com/en/java/javase/17/docs/api/java.desktop/java/awt/Color.html
+[rgb]: https://en.wikipedia.org/wiki/RGB_color_model
+[hex]: https://en.wikipedia.org/wiki/RGB_color_model#Numeric_representations
