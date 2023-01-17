@@ -25,10 +25,9 @@ to schedule animations.
 | [`wait()`][wait()]         | `(float delay)`               | Schedules the next animations `delay` seconds after it normally would                                         |
 
 > ![badge-info][badge-info]<br>
-> Remember, even though `duration` is a float, integers 
+> Remember, even though `duration` is a float, integers
 > will auto-convert into floats so you can use them instead. So
 > `.wait(3)` and `.wait(3.23)` are both valid.
-
 > ![badge-info][badge-info]<br>
 > add, with, schedule, and wait all take an optional extra parameter,
 > which sets the time unit. By default it's seconds, but it can
@@ -57,6 +56,8 @@ want an animation.
 | [`colorTo(int r, int g, int b)`][colorTo(int,int,int)] | Returns an animation that fades from an element's current color, to the defined one using [RGB][rgb] to define the color                   |
 | [`colorTo(int hex)`][colorTo(int)]                     | Returns an animation that fades from an element's current color, to the defined one using [8-bit RGB hex literal][hex] to define the color |
 | [`colorTo(Color color)`][colorTo(Color)]               | Returns an animation that fades from an element's current color, to the defined one using a [Color][color] to define the color.            |
+| [`rotateHue(float shift)`]                             | Rotates an object's hue, as seen [here](https://tenor.com/view/vibing-rainbow-frog-gif-21005021).                                          |
+|                                                        |                                                                                                                                            |  |
 
 These can be used in conjunction with the above methods to add animations to shapes. 
 
@@ -76,14 +77,13 @@ These can be used in conjunction with the above methods to add animations to sha
 > System.out.println("I will run after the animation finishes");
 > ```
 
-
 ## Graphical Explanation
 
 Now that probably wasn't very easy to understand, but hopefully this explanation
 will help:
 
 <table><tr><td>
-    
+
 ```java
 Square square = new Square(0, 0, 40);
 ```
@@ -161,8 +161,14 @@ Square square = new Square(0, 0, 40);
 square.animate()
     .add(moveTo(100, 0), 4)
     .with(colorTo(Color.RED), 5)
-    .wait(1);
+    .wait(1)
+    .with(rotateTo(360), 3);
 ```
+
+Now if you have followed along so far this should make sense. Notice
+how [`wait()`][wait()] does not cause the `NEXT` marker to go backwards;
+[`wait()`][wait()] and [`add()`][add()] can only cause the markers
+to go forwards.
 
 </td><td><img src=svg/6.svg></td></tr><tr><td>
 
@@ -172,22 +178,36 @@ Square square = new Square(0, 0, 40);
 square.animate()
     .add(moveTo(100, 0), 4)
     .with(colorTo(Color.RED), 5)
-    .wait(1);
+    .wait(1)
+    .with(rotateTo(360), 3)
+    .add(colorTo(Color.BLUE), 4);
 ```
 
-</td><td><img src=svg/7.svg></td></tr><tr><td>
+Again, if you have followed along so far this should make sense.
+Now this is getting a bit complicated is there a more flexible
+way to assign animations? Yes there is! If you remember
+[`schedule()`][schedule()], let's try and rewrite it all with
+that instead.
 
 ```java
 Square square = new Square(0, 0, 40);
 
 square.animate()
-    .add(moveTo(100, 0), 4)
-    .with(colorTo(Color.RED), 5)
-    .wait(1);
+    .schedule(0, moveTo(100, 0), 4)
+    .schedule(0, colorTo(Color.RED), 5)
+    .schedule(1, rotateTo(360), 3)
+    .schedule(6, colorTo(Color.BLUE), 4);
 ```
 
-</td><td><img src=svg/8.svg></td></tr>
+> ![badge-warning][badge-warning]<br>
+> Remember: [`schedule()`][schedule()] does NOT move the
+> `PREV` and `NEXT` markers, so it doesn't affect the
+> outcome of [`wait()`][wait()] or [`add()`][add()].
+
+</td><td><img src=svg/7.svg></td></tr>
 </table>
+
+And that's basically all there is to know about animations!
 
 <!-- LINKS -->
 
