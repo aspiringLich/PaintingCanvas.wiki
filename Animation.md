@@ -51,13 +51,16 @@ the [App][App] class, and simply return the animation to use. The only reason we
 is to make the syntax shorter, as you don't have to construct a new object every time you 
 want an animation.
 
-| Method                                                 | Description                                                                                                                                |
-| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| [`colorTo(int r, int g, int b)`][colorTo(int,int,int)] | Returns an animation that fades from an element's current color, to the defined one using [RGB][rgb] to define the color                   |
-| [`colorTo(int hex)`][colorTo(int)]                     | Returns an animation that fades from an element's current color, to the defined one using [8-bit RGB hex literal][hex] to define the color |
-| [`colorTo(Color color)`][colorTo(Color)]               | Returns an animation that fades from an element's current color, to the defined one using a [Color][color] to define the color.            |
-| [`rotateHue(float shift)`]                             | Rotates an object's hue, as seen [here](https://tenor.com/view/vibing-rainbow-frog-gif-21005021).                                          |
-|                                                        |                                                                                                                                            |  |
+| Animation Methods                                      | Description                                                                                                                                                                                        |
+| ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`colorTo(int r, int g, int b)`][colorTo(int,int,int)] | Returns an animation that fades from an element's current color, to the defined one using [RGB][rgb] to define the color                                                                           |
+| [`colorTo(int hex)`][colorTo(int)]                     | Returns an animation that fades from an element's current color, to the defined one using [8-bit RGB hex literal][hex] to define the color                                                         |
+| [`colorTo(Color color)`][colorTo(Color)]               | Returns an animation that fades from an element's current color, to the defined one using a [Color][color] to define the color.                                                                    |
+| [`rotateHue(float shift)`]                             | Rotates an object's hue, as seen [here](https://tenor.com/view/vibing-rainbow-frog-gif-21005021).                                                                                                  |
+| [`rotateTo(int degrees)`][rotateTo(int)]               | Rotates an object to `degrees` degrees. So, `rotateTo(360)` would do a 360° counter-clockwise flip if the object was originally at 0° rotation.                                                    |
+| [`rotate(int degrees)`]                                | Rotates an object from its current rotation, to it's current rotation + `degrees`. Positive is counter-clockwise, negative is clockwise.                                                           |
+| [`moveTo(int x, int y)`][moveTo(int, int)]             | Moves an object from its current position, to this specific x and y position. This is *absolute* movement, so if an element is at `100, 100` and you call `moveTo(0, 100)` it moves to `0, 100`.   |
+| [`move(int x, int y)`]                                 | Moves an object from its current position, to this specific x and y position. This is *relative* movement, so if an element is at `100, 100` and you call `moveTo(0, 100)` it moves to `100, 200`. |
 
 These can be used in conjunction with the above methods to add animations to shapes. 
 
@@ -218,11 +221,13 @@ And that's basically all there is to know about animations!
 [add()]:                https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.AnimationBuilder.html#add(paintingcanvas.painter.animation.Animation,float,paintingcanvas.painter.misc.TimeUnit)
 [schedule()]:           https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.AnimationBuilder.html#schedule(float,paintingcanvas.painter.Event.EventRunner,paintingcanvas.painter.misc.TimeUnit,boolean)
 [wait()]:               https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.AnimationBuilder.html#wait(float,paintingcanvas.painter.misc.TimeUnit)
-[_wait()]:               https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.AnimationBuilder.html#wait()
+[_wait()]:              https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.AnimationBuilder.html#wait()
 [with()]:               https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.AnimationBuilder.html#with(paintingcanvas.painter.animation.Animation,float,paintingcanvas.painter.misc.TimeUnit)
 [colorTo(int,int,int)]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.html#colorTo(int,int,int)
 [colorTo(Color)]:       https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.html#colorTo(java.awt.Color)
 [colorTo(int)]:         https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.html#colorTo(int)
+[moveTo(int, int)]:     https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.html#moveTo(int,int)
+[rotateTo(int)]:        https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.html#rotateTo(int)
 
 [color]: https://docs.oracle.com/en/java/javase/17/docs/api/java.desktop/java/awt/Color.html
 [rgb]: https://en.wikipedia.org/wiki/RGB_color_model
