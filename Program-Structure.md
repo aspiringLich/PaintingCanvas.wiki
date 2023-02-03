@@ -8,9 +8,8 @@ per-frame control over what gets shown on the screen.
 
 `setup()` runs once, and runs separately from the rendering.
 It's easier to make things happen in here as they happen sequentially.
-Despite the name there is nothing that means this has to be 
-used as a `setup()` function, and it is only named that 
-because it is run once at the beginning.
+Despite the name this does not have to be used only for setup. It's just
+run once at the beginning.
 
 ## Minimal Example Program
 

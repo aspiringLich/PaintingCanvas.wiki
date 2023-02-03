@@ -4,25 +4,53 @@
 Now that you've got some graphics on the screen, you might want to make it a bit more dynamic. Lucky for you, 
 there's a built in animation system that's simple™, easy™, and capable™.
 
+| Animation Methods                                      | Description                                                                                                                                                                                        |
+| ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`colorTo(int r, int g, int b)`][colorTo(int,int,int)] | Returns an animation that fades from an element's current color, to the defined one using [RGB][rgb] to define the color                                                                           |
+| [`colorTo(int hex)`][colorTo(int)]                     | Returns an animation that fades from an element's current color, to the defined one using [8-bit RGB hex literal][hex] to define the color                                                         |
+| [`colorTo(Color color)`][colorTo(Color)]               | Returns an animation that fades from an element's current color, to the defined one using a [Color][color] to define the color.                                                                    |
+| [`rotateHue(float shift)`]                             | Rotates an object's hue, as seen [here](https://tenor.com/view/vibing-rainbow-frog-gif-21005021).                                                                                                  |
+| [`rotateTo(int degrees)`][rotateTo(int)]               | Rotates an object to `degrees` degrees. So, `rotateTo(360)` would do a 360° counter-clockwise flip if the object was originally at 0° rotation.                                                    |
+| [`rotate(int degrees)`]                                | Rotates an object from its current rotation, to it's current rotation + `degrees`. Positive is counter-clockwise, negative is clockwise.                                                           |
+| [`moveTo(int x, int y)`][moveTo(int, int)]             | Moves an object from its current position, to this specific x and y position. This is *absolute* movement, so if an element is at `100, 100` and you call `moveTo(0, 100)` it moves to `0, 100`.   |
+| [`move(int x, int y)`]                                 | Moves an object from its current position, to this specific x and y position. This is *relative* movement, so if an element is at `100, 100` and you call `moveTo(0, 100)` it moves to `100, 200`. |
+
+These methods can be called on [AnimationBuilder][AnimationBuilder] or [Drawable][Drawable], and queue animations
+one after another.
+
+```java
+
+```
+
+## Advanced Animation
+
+Now that system is all well and good but it does not allow you to run multiple animations at the same time.
+To do this you need to learn how animation scheduling works!
+
 To start assigning animations to a shape, you first need to call [.animate()][animate()] on it.
 
 ```java
 Circle circle = new Circle(100, 100, 40); // create a new circle
-circle.colorTo(Color.RED);                // make it red
+circle.colorTo(Color.RED, 3);             // make it red
 circle.animate()                          // animate said circle
       .add(moveTo(100, 200), 3);          // add the following animation: move to 100, 200, 
                                           //     over the next 3 seconds.
 ```
 
+You may notice another method being called to define the animation. These are defined in 
+the [App][App] class, and simply return the animation to use. The only reason we did this
+is to make the syntax shorter, as you don't have to construct a new object every time you 
+want an animation.
+
 Notice the [`add()`][add()] method being called. There are multiple methods available that you can use 
 to schedule animations. 
 
-| Method                     | Parameters                    | Description                                                                                                   |
-| -------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| [`add()`][add()]           | `(Animation, float duration)` | Schedules `Animation` for `duration` seconds after previous animations have wrapped up                        |
-| [`with()`][with()]         | `(Animation, float duration)` | Schedules the next animation alongside the previous animation                                                 |
-| [`schedule()`][schedule()] | ``                            | Schedules the animation at some point in the future, [`with()`][with()]  and [`add()`][add()]  are unaffected |
-| [`wait()`][wait()]         | `(float delay)`               | Schedules the next animations `delay` seconds after it normally would                                         |
+| Method                     | Parameters                    | Description                                                                                                                                                  |
+| -------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`add()`][add()]           | `(Animation, float duration)` | Waits until all previously scheduled animations have wrapped up, then schedules `Animation` for `duration` seconds after previous animations have wrapped up |
+| [`with()`][with()]         | `(Animation, float duration)` | Schedules the next animation alongside the previous animation                                                                                                |
+| [`schedule()`][schedule()] | ``                            | Schedules the animation at some point in the future, [`with()`][with()]  and [`add()`][add()]  are unaffected                                                |
+| [`wait()`][wait()]         | `(float delay)`               | Schedules the next animations `delay` seconds after it normally would                                                                                        |
 
 > ![badge-info][badge-info]<br>
 > Remember, even though `duration` is a float, integers
@@ -46,37 +74,18 @@ square.animate()
        
 ```
 
-You may notice another method being called to define the animation. These are defined in 
-the [App][App] class, and simply return the animation to use. The only reason we did this
-is to make the syntax shorter, as you don't have to construct a new object every time you 
-want an animation.
-
-| Animation Methods                                      | Description                                                                                                                                                                                        |
-| ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`colorTo(int r, int g, int b)`][colorTo(int,int,int)] | Returns an animation that fades from an element's current color, to the defined one using [RGB][rgb] to define the color                                                                           |
-| [`colorTo(int hex)`][colorTo(int)]                     | Returns an animation that fades from an element's current color, to the defined one using [8-bit RGB hex literal][hex] to define the color                                                         |
-| [`colorTo(Color color)`][colorTo(Color)]               | Returns an animation that fades from an element's current color, to the defined one using a [Color][color] to define the color.                                                                    |
-| [`rotateHue(float shift)`]                             | Rotates an object's hue, as seen [here](https://tenor.com/view/vibing-rainbow-frog-gif-21005021).                                                                                                  |
-| [`rotateTo(int degrees)`][rotateTo(int)]               | Rotates an object to `degrees` degrees. So, `rotateTo(360)` would do a 360° counter-clockwise flip if the object was originally at 0° rotation.                                                    |
-| [`rotate(int degrees)`]                                | Rotates an object from its current rotation, to it's current rotation + `degrees`. Positive is counter-clockwise, negative is clockwise.                                                           |
-| [`moveTo(int x, int y)`][moveTo(int, int)]             | Moves an object from its current position, to this specific x and y position. This is *absolute* movement, so if an element is at `100, 100` and you call `moveTo(0, 100)` it moves to `0, 100`.   |
-| [`move(int x, int y)`]                                 | Moves an object from its current position, to this specific x and y position. This is *relative* movement, so if an element is at `100, 100` and you call `moveTo(0, 100)` it moves to `100, 200`. |
-
-These can be used in conjunction with the above methods to add animations to shapes. 
-
 > ![badge-warning][badge-warning]<br>
 > Please remember that these methods *schedule* animations, and
 > don't actually wait for the animation to finish. If you want to run some code
-> after all your scheduled animations finish, remember to use [`.wait()`][_wait()]
+> after all your scheduled animations finish, remember to use [`.sleep()`][sleep()]
 >
 > ```java
-> // NOTE: THIS IS NOT IMPLEMENTED YET
 > Circle circle = new Circle(100, 100, 40);
 > circle.animate(move(0, 100), 3);
 > System.out.println("I will run before the animation finishes");
 > 
-> circle.animate(move(100, 0), 3)
->       .wait();
+> circle.animate(move(100, 0), 3);
+> sleep();
 > System.out.println("I will run after the animation finishes");
 > ```
 
@@ -215,6 +224,8 @@ And that's basically all there is to know about animations!
 <!-- LINKS -->
 
 [App]:                  https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.html
+[AnimationBuilder]:     https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.AnimationBuilder.html
+[Drawable]:             https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/drawable/Drawable.html
 [badge-warning]:        https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/warning.svg "Warning"
 [badge-info]:           https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/info.svg "Info"
 [animate()]:            https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.SimpleElement.html#animate()
@@ -228,6 +239,7 @@ And that's basically all there is to know about animations!
 [colorTo(int)]:         https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.html#colorTo(int)
 [moveTo(int, int)]:     https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.html#moveTo(int,int)
 [rotateTo(int)]:        https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.html#rotateTo(int)
+[sleep()]:              https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.html#sleep()
 
 [color]: https://docs.oracle.com/en/java/javase/17/docs/api/java.desktop/java/awt/Color.html
 [rgb]: https://en.wikipedia.org/wiki/RGB_color_model
