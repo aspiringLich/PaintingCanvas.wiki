@@ -9,7 +9,10 @@ This is done automatically when you create a new shape with its [constructor][co
 Lets see how to use all of the built-in shapes:
 
 > ![badge-info][badge-info]<br>
-> The following code in in the [setup][setup] function
+> (0, 0) is at the top left, so positive x is right, negative x is left. Positive y is down, negative y is up.
+
+> ![badge-info][badge-info]<br>
+> Most shapes (Rectangle, Circle, Square, etc.) are positioned by their center.
 
 ```java
 // Create a new rectangle at (100, 100) with a width of 20 and a height of 30
@@ -41,23 +44,25 @@ Triangle triangle = new Triangle(100, 100, 20, 30);
 Once we have added the shapes to the canvas, we can modify them.
 Through the use of the [Drawable][drawable] class, we can use the following methods:
 
-| Method                                                                                                                                             | Description                                                         |
-| -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| [animate()](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Drawable.html#animate()>)                               | Used for adding [animations][animations] to the element             |
-| [getColor()](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Drawable.html#getColor()>)                             | Get the current color of an element as a [java.awt.Color][color]    |
-| [setColor(int, int, int)](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Drawable.html#setColor(int,int,int)>)     | Set the color of the element with [RGB][rgb].                       |
-| [setColor(int)](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Drawable.html#setColor(int)>)                       | Set the color of the element with an [8-bit RGB hex literal][hex].  |
-| [setColor(java.awt.Color)](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Drawable.html#setColor(java.awt.Color)>) | Set the color of the element with the [java.awt.Color][color] class |
-| [rotateTo](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Drawable.html#rotateTo(double)>)                         | Set an element's rotation to rotation°.                             |
-| [rotate](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Drawable.html#rotate(double)>)                             | Rotate this element by rotation°.                                   |
-| [show](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Drawable.html#show()>)                                       | Show the element.                                                   |
-| [hide](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Drawable.html#hide()>)                                       | Hide the element.                                                   |
-| [getX](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Drawable.html#getX()>)                                       | Get the X-position of the element.                                  |
-| [getY](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Drawable.html#getY()>)                                       | Get the Y-position of the element.                                  |
-| [setX](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Drawable.html#setX(int)>)                                    | Set the X-position of the element.                                  |
-| [setY](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Drawable.html#setY(int)>)                                    | Set the Y-position of the element.                                  |
+| Method                          | Description                                                      |
+| ------------------------------- | ---------------------------------------------------------------- |
+| `getColor()`                    | Get the current color of an element as a [java.awt.Color][color] |
+| `setColor(int r, int g, int b)` | Set the color of the element with [RGB][rgb].                    |
+| `rotateTo(double degrees)`      | Set an element's rotation to rotation°.                          |
+| `rotate(double degrees)`        | Rotate this element by rotation°.                                |
+| `show()`                        | Show the element.                                                |
+| `hide()`                        | Hide the element.                                                |
+| `getX()`                        | Get the X-position of the element.                               |
+| `getY()`                        | Get the Y-position of the element.                               |
+| `setX(int x)`                   | Set the X-position of the element.                               |
+| `setY(int y)`                   | Set the Y-position of the element.                               |
+| `moveTo(int x, int y)`          | move this element to the specified x and y.                      |
+| `move(int x, int y)`            | Move this element by the specified x and y                       |
+| `moveHorizontal(int x)`         | Move this element by the specified x                             |
+| `moveVertical(int )y`           | Move this element by the specified y                             |
 
-(This list is incomplete and only shows the most important ones, please see the Drawable class for the full list)
+(This list is incomplete and only shows the most important ones, please see the [Drawable][drawable] class for the full list
+and more complete information)
 
 Now let's look at some examples of how to use these methods:
 
