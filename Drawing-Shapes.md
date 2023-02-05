@@ -1,5 +1,5 @@
 PaintingCanvas has _many_ different shapes including, [Text][text], [Rectangle][rect], and [Circle][circle].
-These shapes are all subclasses of [SimpleElement][element], meaning they all have some common methods.
+These shapes are all subclasses of [Drawable][drawable], meaning they all have some common methods.
 In this page we will go over these common methods, and how to use them.
 
 ## Adding Shapes to the Canvas
@@ -43,19 +43,19 @@ Through the use of the [Drawable][drawable] class, we can use the following meth
 
 | Method                                                                                                                                             | Description                                                         |
 | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| [animate()](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/drawable/Drawable.html#animate()>)                               | Used for adding [animations][animations] to the element             |
-| [getColor()](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/drawable/Drawable.html#getColor()>)                             | Get the current color of an element as a [java.awt.Color][color]    |
-| [setColor(int, int, int)](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/drawable/Drawable.html#setColor(int,int,int)>)     | Set the color of the element with [RGB][rgb].                       |
-| [setColor(int)](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/drawable/Drawable.html#setColor(int)>)                       | Set the color of the element with an [8-bit RGB hex literal][hex].  |
-| [setColor(java.awt.Color)](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/drawable/Drawable.html#setColor(java.awt.Color)>) | Set the color of the element with the [java.awt.Color][color] class |
-| [rotateTo](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/drawable/Drawable.html#rotateTo(double)>)                         | Set an element's rotation to rotation°.                             |
-| [rotate](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/drawable/Drawable.html#rotate(double)>)                             | Rotate this element by rotation°.                                   |
-| [show](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/drawable/Drawable.html#show()>)                                       | Show the element.                                                   |
-| [hide](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/drawable/Drawable.html#hide()>)                                       | Hide the element.                                                   |
-| [getX](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/drawable/Drawable.html#getX()>)                                       | Get the X-position of the element.                                  |
-| [getY](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/drawable/Drawable.html#getY()>)                                       | Get the Y-position of the element.                                  |
-| [setX](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/drawable/Drawable.html#setX(int)>)                                    | Set the X-position of the element.                                  |
-| [setY](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/drawable/Drawable.html#setY(int)>)                                    | Set the Y-position of the element.                                  |
+| [animate()](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Drawable.html#animate()>)                               | Used for adding [animations][animations] to the element             |
+| [getColor()](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Drawable.html#getColor()>)                             | Get the current color of an element as a [java.awt.Color][color]    |
+| [setColor(int, int, int)](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Drawable.html#setColor(int,int,int)>)     | Set the color of the element with [RGB][rgb].                       |
+| [setColor(int)](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Drawable.html#setColor(int)>)                       | Set the color of the element with an [8-bit RGB hex literal][hex].  |
+| [setColor(java.awt.Color)](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Drawable.html#setColor(java.awt.Color)>) | Set the color of the element with the [java.awt.Color][color] class |
+| [rotateTo](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Drawable.html#rotateTo(double)>)                         | Set an element's rotation to rotation°.                             |
+| [rotate](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Drawable.html#rotate(double)>)                             | Rotate this element by rotation°.                                   |
+| [show](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Drawable.html#show()>)                                       | Show the element.                                                   |
+| [hide](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Drawable.html#hide()>)                                       | Hide the element.                                                   |
+| [getX](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Drawable.html#getX()>)                                       | Get the X-position of the element.                                  |
+| [getY](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Drawable.html#getY()>)                                       | Get the Y-position of the element.                                  |
+| [setX](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Drawable.html#setX(int)>)                                    | Set the X-position of the element.                                  |
+| [setY](<https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Drawable.html#setY(int)>)                                    | Set the Y-position of the element.                                  |
 
 (This list is incomplete and only shows the most important ones, please see the Drawable class for the full list)
 
@@ -84,17 +84,21 @@ rect.show();
 // Move the rectangle to 10 pixels to the right and 20 pixels down
 rect.setX(rect.getX() + 10);
 rect.setY(rect.getY() + 20);
+
+// Move the rectangle to 10 pixels to the right and 20 pixels down
+rect.x += 20;
+rect.y += 20;
 ```
 
 <!-- LINKS -->
 
 [badge-info]: https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/info.svg "Info"
-[text]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.Text.html
-[rect]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.Rectangle.html
-[circle]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.Circle.html
-[drawable]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/drawable/Drawable.html
+[text]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/App.Text.html
+[rect]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/App.Rectangle.html
+[circle]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/App.Circle.html
+[drawable]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Drawable.html
 [constructor]: https://www.programiz.com/java-programming/constructors
-[setup]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/painter/App.html#setup()
+[setup]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/App.html#setup()
 [animations]: TODO
 [color]: https://docs.oracle.com/en/java/javase/17/docs/api/java.desktop/java/awt/Color.html
 [rgb]: https://en.wikipedia.org/wiki/RGB_color_model
