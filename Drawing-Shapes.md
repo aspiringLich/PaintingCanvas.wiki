@@ -14,7 +14,38 @@ Lets see how to use all of the built-in shapes:
 > ![badge-info][badge-info]<br>
 > Most shapes (Rectangle, Circle, Square, etc.) are positioned by their center.
 
+## List of Shapes
+
+All of these shapes are defined in the [`paintingcanvas.drawable`](https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/package-summary.html)
+
+| Shape       | Description                                                                                                        |
+| ----------- | ------------------------------------------------------------------------------------------------------------------ |
+| [Circle]    | A circle                                                                                                           |
+| [Ellipse]   | An ellipse is basically an oval                                                                                    |
+| [Line]      | A line with a startpoint and an endpoint                                                                           |
+| [Path]      | A more complicated shape that is drawn using [Bézier Curves](https://en.wikipedia.org/wiki/Bézier_curve) and lines |
+| [Polygon]   | A more complicated shape defined with points connected together with lines.                                        |
+| [Rectangle] | A rectangle with a width and height                                                                                |
+| [Square]    | A rectangle where the width and height are the same                                                                |
+| [Text]      | a text object to say some stuff if you feel like it                                                                |
+| [Triangle]  | an isoceles triangle. If you want a not isoceles triangle take a look at polygon                                   |
+
+[circle]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Circle.html
+[ellipse]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Ellipse.html
+[line]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Line.html
+[path]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Path.html
+[polygon]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Polygon.html
+[rectangle]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Rectangle.html
+[square]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Square.html
+[text]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Text.html
+[triangle]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Triangle.html
+
+## Example Usage
+
 ```java
+// import all the shapes
+import paintingcanvas.drawable.*;
+
 // Create a new rectangle at (100, 100) with a width of 20 and a height of 30
 Rectangle rect = new Rectangle(100, 100, 20, 30);
 
@@ -25,12 +56,11 @@ Circle circle = new Circle(100, 100, 50);
 Ellipse ellipse = new Ellipse(100, 100, 20, 30);
 
 // Create a new text element at (100, 100) with the text "Hello World"
-// The default font is 30pt Comic Sans MS (your welcome)
 Text text = new Text(100, 100, "Hello World");
 
-// Create a new polygon at (100, 100)
-// The first int array is the x coordinates of the points, and the second is the y coordinates
-Polygon polygon = new Polygon(100, 100, new int[] {0, 10, 20}, new int[] {0, 10, 0});
+// Create a new polygon
+int[][] points = {{0, 0}, {10, 10}, {20, 10}, {0, 0}};
+Polygon polygon = new Polygon(points);
 
 // Create a new square at (100, 100) with a side length of 20
 Square square = new Square(100, 100, 20);
@@ -98,9 +128,7 @@ rect.y += 20;
 <!-- LINKS -->
 
 [badge-info]: https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/info.svg "Info"
-[text]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/App.Text.html
 [rect]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/App.Rectangle.html
-[circle]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/App.Circle.html
 [drawable]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Drawable.html
 [constructor]: https://www.programiz.com/java-programming/constructors
 [setup]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/App.html#setup()
