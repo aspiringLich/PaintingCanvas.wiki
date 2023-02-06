@@ -2,7 +2,7 @@ PaintingCanvas has _many_ different shapes including, [Text][text], [Rectangle][
 These shapes are all subclasses of [Drawable][drawable], meaning they all have some common methods.
 In this page we will go over these common methods, and how to use them.
 
-## Adding Shapes to the Canvas
+# Adding Shapes to the Canvas
 
 Before we can modify the shapes, we first need to add them to the canvas.
 This is done automatically when you create a new shape with its [constructor][constructor].
@@ -15,7 +15,7 @@ Lets see how to use all of the built-in shapes:
 > Most shapes (Rectangle, Circle, Square, etc.) are positioned by their center. Exceptions are ones that didn't
 > make sense to be positioned from their center, notably Path, Polygon, and Line.
 
-## List of Shapes
+# List of Shapes
 
 All of these shapes are defined in the [`paintingcanvas.drawable`](https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/package-summary.html)
 
@@ -41,7 +41,7 @@ All of these shapes are defined in the [`paintingcanvas.drawable`](https://aspir
 [text]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Text.html
 [triangle]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Triangle.html
 
-## Example Usage
+# Example Usage
 
 ```java
 // import all the shapes
@@ -70,7 +70,7 @@ Square square = new Square(100, 100, 20);
 Triangle triangle = new Triangle(100, 100, 20, 30);
 ```
 
-## Modifying Shapes
+# Modifying Shapes
 
 Once we have added the shapes to the canvas, we can modify them.
 Through the use of the [Drawable][drawable] class, we can use the following methods:
