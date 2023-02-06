@@ -1,6 +1,4 @@
 
-# Animations
-
 Now that you've got some graphics on the screen, you might want to make it a bit more dynamic. Lucky for you, 
 there's a built in animation system that's simple™, easy™, and capable™. The following methods are defined
 in [`Animatable`][Animatable].
@@ -39,7 +37,7 @@ c.fadeIn(1);                        // fade in the circle over 1 second
 > will auto-convert into doubles so you can use them instead. So
 > `.wait(3)` and `.wait(3.23)` are both valid.
 
-## Advanced Animation
+# Advanced Animation
 
 Now that system is all well and good but it does not allow you to run multiple animations at the same time.
 To do this you need to learn how animation scheduling works!
@@ -105,7 +103,7 @@ square.animate()
 > System.out.println("I will run after the animation finishes");
 > ```
 
-## Graphical Explanation
+# Graphical Explanation
 
 Now that probably wasn't very easy to understand, but hopefully this explanation
 will help:
