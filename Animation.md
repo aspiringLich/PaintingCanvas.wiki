@@ -237,6 +237,9 @@ And that's basically all there is to know about animations!
 
 <!-- LINKS -->
 
+[badge-info]:           badge/info.svg
+[badge-warning]:        badge/warning.svg
+
 [App]:                  https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/App.html
 [Animation]:            https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/animation/Animation.html
 [AnimationBuilder]:     https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/App.AnimationBuilder.html
@@ -255,6 +258,3 @@ And that's basically all there is to know about animations!
 [color]: https://docs.oracle.com/en/java/javase/17/docs/api/java.desktop/java/awt/Color.html
 [rgb]: https://en.wikipedia.org/wiki/RGB_color_model
 [hex]: https://en.wikipedia.org/wiki/RGB_color_model#Numeric_representations
-
-[badge-info]: badge/info.svg
-[badge-warning]: badge/warning.svg
