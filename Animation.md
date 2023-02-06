@@ -32,7 +32,7 @@ c.fadeIn(1);                        // fade in the circle over 1 second
 
 ```
 
-> ![badge-info][badge-info]<br>
+> ![badge-info]<br>
 > Remember, even though `duration` is a double, integers
 > will auto-convert into doubles so you can use them instead. So
 > `.wait(3)` and `.wait(3.23)` are both valid.
@@ -84,7 +84,7 @@ square.animate()
        
 ```
 
-> ![badge-warning][badge-warning]<br>
+> ![badge-warning]<br>
 > Please remember that these methods *schedule* animations, and
 > don't actually wait for the animation to finish. If you want to run some code
 > after all your scheduled animations finish, remember to use [`.sleep()`][sleep()]
@@ -225,7 +225,7 @@ square.animate()
     .schedule(6, Animation.colorTo(Color.BLUE), 4);
 ```
 
-> ![badge-warning][badge-warning]<br>
+> ![badge-warning]<br>
 > Remember: [`schedule()`][schedule()] does NOT move the
 > `PREV` and `NEXT` markers, so it doesn't affect the
 > outcome of [`wait()`][wait()] or [`add()`][add()].
@@ -255,3 +255,6 @@ And that's basically all there is to know about animations!
 [color]: https://docs.oracle.com/en/java/javase/17/docs/api/java.desktop/java/awt/Color.html
 [rgb]: https://en.wikipedia.org/wiki/RGB_color_model
 [hex]: https://en.wikipedia.org/wiki/RGB_color_model#Numeric_representations
+
+[badge-info]: badge/info.svg
+[badge-warning]: badge/warning.svg

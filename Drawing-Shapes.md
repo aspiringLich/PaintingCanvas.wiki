@@ -8,11 +8,12 @@ Before we can modify the shapes, we first need to add them to the canvas.
 This is done automatically when you create a new shape with its [constructor][constructor].
 Lets see how to use all of the built-in shapes:
 
-> ![badge-info][badge-info]<br>
+> ![badge-info]<br>
 > (0, 0) is at the top left, so positive x is right, negative x is left. Positive y is down, negative y is up.
 
-> ![badge-info][badge-info]<br>
-> Most shapes (Rectangle, Circle, Square, etc.) are positioned by their center.
+> ![badge-info]<br>
+> Most shapes (Rectangle, Circle, Square, etc.) are positioned by their center. Exceptions are ones that didn't
+> make sense to be positioned from their center, notably Path, Polygon, and Line.
 
 ## List of Shapes
 
@@ -127,7 +128,7 @@ rect.y += 20;
 
 <!-- LINKS -->
 
-[badge-info]: https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/info.svg "Info"
+[badge-info]: badge/info.svg
 [rect]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/App.Rectangle.html
 [drawable]: https://aspiringlich.github.io/PaintingCanvas/paintingcanvas/drawable/Drawable.html
 [constructor]: https://www.programiz.com/java-programming/constructors
